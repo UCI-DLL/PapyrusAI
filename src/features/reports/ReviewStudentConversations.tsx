@@ -712,13 +712,13 @@ export default function ReviewStudentConversations(): JSX.Element {
                                 size="sm"
                                 asChild
                                 variant="outline"
-                                aria-label={`${grade?.released || conv.voidedByInstructor ? t("reviewReports.viewConversation") : t("reviewReports.review")} — ${convLabel}`}
+                                aria-label={`${grade?.released || conv.voidedByInstructor ? t("reviewReports.viewConversation") : t("reviewReports.scoreAction")} — ${convLabel}`}
                               >
                                 <Link
                                   to={`/reports/review-module/${courseId}/${moduleId}/student/${username}/conversation/${idx}`}
                                   className="no-underline"
                                 >
-                                  {grade?.released || conv.voidedByInstructor ? t("reviewReports.viewConversation") : t("reviewReports.review")}
+                                  {grade?.released || conv.voidedByInstructor ? t("reviewReports.viewConversation") : t("reviewReports.scoreAction")}
                                 </Link>
                               </Button>
                               {!conv.voidedByInstructor && grade && !grade.released && (

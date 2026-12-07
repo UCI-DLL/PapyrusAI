@@ -159,7 +159,7 @@ export default function ReviewConversationList(): JSX.Element {
         return (
           <Badge variant="secondary" className="flex items-center gap-1 pointer-events-none">
             <Clock className="h-3 w-3" />
-            {t("reviewConversation.pendingReview")}
+            {isSummative ? t("reviewConversation.awaitingApproval") : t("reviewConversation.pendingReview")}
           </Badge>
         );
       }

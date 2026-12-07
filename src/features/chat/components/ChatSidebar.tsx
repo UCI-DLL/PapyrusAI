@@ -159,12 +159,14 @@ export default function ChatSidebar({
                 const grade = isReviewModule && grades
                   ? grades.find(g => g.courseModuleConversationId.endsWith(`+${conversation.id}`))
                   : undefined;
+                const isSummativeModule = moduleInfo.assessmentType === "summative";
                 const scoreDisplay = (() => {
                   if (!isReviewModule || !conversation.completed) return null;
                   if (grade?.released) {
                     const value = `${grade.totalScore}${maxTotal !== undefined ? ` / ${maxTotal}` : ""}`;
                     return `${t("reviewChat.score")}: ${value}`;
                   }
+                  if (isSummativeModule && grade) return t("reviewChat.badgeAwaitingApproval");
                   return t("reviewChat.badgePendingReview");
                 })();
 

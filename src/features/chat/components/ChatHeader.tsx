@@ -14,7 +14,7 @@ interface ChatHeaderProps {
   isMobile?: boolean;
   onDownloadConversation?: () => void;
   canDownload?: boolean;
-  reviewBadge?: "pending" | "available" | null;
+  reviewBadge?: "pending" | "available" | "awaitingApproval" | null;
   onViewRubric?: () => void;
   attemptsLabel?: string;
   onComplete?: () => void;
@@ -46,7 +46,9 @@ export default function ChatHeader({
       <ClipboardCheck className="h-3 w-3" />
       {reviewBadge === "available"
         ? t("reviewChat.badgeReviewAvailable")
-        : t("reviewChat.badgePendingReview")}
+        : reviewBadge === "awaitingApproval"
+          ? t("reviewChat.badgeAwaitingApproval")
+          : t("reviewChat.badgePendingReview")}
     </Badge>
   );
 

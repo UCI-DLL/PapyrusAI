@@ -1426,7 +1426,9 @@ export default function Chat(): JSX.Element {
             canDownload={conversationIndex !== "new"}
             reviewBadge={
               isReviewModule && conversationCompleted
-                ? gradeResult ? "available" : "pending"
+                ? gradeResult
+                  ? "available"
+                  : (isSummative && gradePending ? "awaitingApproval" : "pending")
                 : null
             }
             onViewRubric={

@@ -35,11 +35,13 @@ export function setupAxiosInterceptors(onLogout: () => void) {
           // Update React state
           onLogout();
 
-          // Redirect to the appropriate login page
-          const loginUrl = isAdminPanelUser
-            ? process.env.REACT_APP_ADMIN_PANEL_LOGIN_URL
-            : process.env.REACT_APP_LOGIN_URL;
-          window.location.replace(loginUrl || "");
+          // Admin panel users redirect to their external login; everyone else
+          // goes to the in-app login page (which shows the Amplify Authenticator).
+          if (isAdminPanelUser) {
+            window.location.replace(process.env.REACT_APP_ADMIN_PANEL_LOGIN_URL || "");
+          } else {
+            window.location.replace("/login");
+          }
         }
       }
 

@@ -1,4 +1,5 @@
 import React, { useContext, useState, useEffect } from "react";
+import { signOut } from "aws-amplify/auth";
 import { UserContext } from "../../utility/context/UserContext";
 import { useLocation, useNavigate } from "react-router";
 import {
@@ -223,13 +224,14 @@ function NavigationContent({ children }: NavigationContentProps): JSX.Element {
     }
   }, [location.pathname, t]);
 
-  function handleLogOut() {
+  async function handleLogOut() {
     setUser(null);
     localStorage.clear();
+    // signOut clears the Amplify session; Hub listener in amplifyConfig.ts
+    // handles the signedOut event for any additional localStorage cleanup.
+    // Canvas LTI and admin panel users have no Amplify session so this is a no-op for them.
+    try { await signOut(); } catch { /* ignore — user may not have an Amplify session */ }
     navigator("/login");
-    window.location.replace(
-      process.env.REACT_APP_LOGIN_URL ? process.env.REACT_APP_LOGIN_URL : ""
-    );
   }
 
   return (

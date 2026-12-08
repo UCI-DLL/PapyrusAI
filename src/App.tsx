@@ -54,6 +54,7 @@ import "intro.js/introjs.css";
 import { useTranslation } from "./hooks/useTranslation";
 import { v4 as uuidv4 } from "uuid";
 import { setupAxiosInterceptors } from "./utility/axiosSetup";
+import { fetchAuthSession } from "aws-amplify/auth";
 
 function App(): JSX.Element {
   const { t } = useTranslation();
@@ -125,28 +126,7 @@ function App(): JSX.Element {
           return;
         }
 
-        // 1. Check URL hash (Cognito redirect)
-        if (window.location.hash.includes("access_token")) {
-          const hashParams = new URLSearchParams(
-            window.location.hash.substring(1),
-          );
-          const token = hashParams.get("access_token");
-
-          if (!token) {
-            throw new Error("No token in hash");
-          }
-
-          localStorage.setItem("papyrusai_access_token", token);
-          localStorage.removeItem("papyrusai_is_admin_panel_user");
-
-          // Use location.replace (not replaceState) so React Router picks up
-          // the navigation to "/" — replaceState bypasses the router and leaves
-          // the user stuck on /login even after the token is saved.
-          window.location.replace("/");
-          return;
-        }
-
-        // 1b. Check URL query params (admin panel redirect)
+        // 1. Check URL query params (admin panel redirect)
         const queryParams = new URLSearchParams(window.location.search);
         const adminPanelToken = queryParams.get("access_token");
         const isAdminPanelRedirect = queryParams.get("admin_panel") === "true";
@@ -158,18 +138,29 @@ function App(): JSX.Element {
           return;
         }
 
-        // 2. Check token from storage
+        // 2. Try Amplify session (covers email/password, Google, SAML, and token refresh).
+        // Admin panel users have their own token and no Amplify session, so skip them.
+        if (!isAdminPanelUser) {
+          try {
+            const session = await fetchAuthSession();
+            const amplifyToken = session.tokens?.accessToken?.toString();
+            if (amplifyToken) {
+              localStorage.setItem("papyrusai_access_token", amplifyToken);
+            }
+          } catch {
+            // No Amplify session — may be a Canvas LTI user or unauthenticated
+          }
+        }
+
+        // 3. Check token from storage (populated by Amplify above, Canvas LTI, or admin panel)
         const token = localStorage.getItem("papyrusai_access_token");
 
         if (!token) {
           if (!cancelled) setAuthStatus("unauthenticated");
-          if (process.env.NODE_ENV === "production") {
-            window.location.replace(process.env.REACT_APP_LOGIN_URL || "");
-          }
           return;
         }
 
-        // 3. Fetch user
+        // 4. Fetch user
         const res = await Get(getUserData(undefined, isAdminPanelUser));
 
         if (cancelled) return;
@@ -207,9 +198,6 @@ function App(): JSX.Element {
         setUser(null);
 
         setAuthStatus("unauthenticated");
-        if (process.env.NODE_ENV === "production") {
-          window.location.replace(process.env.REACT_APP_LOGIN_URL || "");
-        }
       }
     };
 

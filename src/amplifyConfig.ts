@@ -2,26 +2,37 @@ import { Amplify } from "aws-amplify";
 import { Hub } from "aws-amplify/utils";
 import { fetchAuthSession } from "aws-amplify/auth";
 
-const cognitoDomain = process.env.REACT_APP_COGNITO_DOMAIN!;
+const userPoolId = process.env.REACT_APP_COGNITO_USER_POOL_ID;
+const userPoolClientId = process.env.REACT_APP_COGNITO_CLIENT_ID;
+const cognitoDomain = process.env.REACT_APP_COGNITO_DOMAIN;
 const appOrigin = window.location.origin;
 
-Amplify.configure({
-  Auth: {
-    Cognito: {
-      userPoolId: process.env.REACT_APP_COGNITO_USER_POOL_ID!,
-      userPoolClientId: process.env.REACT_APP_COGNITO_CLIENT_ID!,
-      loginWith: {
-        oauth: {
-          domain: cognitoDomain,
-          scopes: ["email", "openid", "profile"],
-          redirectSignIn: [appOrigin + "/login"],
-          redirectSignOut: [appOrigin + "/login"],
-          responseType: "code",
+if (!userPoolId || !userPoolClientId || !cognitoDomain) {
+  console.error(
+    "[amplifyConfig] Missing Cognito env vars — auth will not work.\n" +
+      `  REACT_APP_COGNITO_USER_POOL_ID: ${userPoolId}\n` +
+      `  REACT_APP_COGNITO_CLIENT_ID: ${userPoolClientId}\n` +
+      `  REACT_APP_COGNITO_DOMAIN: ${cognitoDomain}`
+  );
+} else {
+  Amplify.configure({
+    Auth: {
+      Cognito: {
+        userPoolId,
+        userPoolClientId,
+        loginWith: {
+          oauth: {
+            domain: cognitoDomain,
+            scopes: ["email", "openid", "profile"],
+            redirectSignIn: [appOrigin + "/login"],
+            redirectSignOut: [appOrigin + "/login"],
+            responseType: "code",
+          },
         },
       },
     },
-  },
-});
+  });
+}
 
 Hub.listen("auth", async ({ payload }) => {
   if (payload.event === "signedIn") {

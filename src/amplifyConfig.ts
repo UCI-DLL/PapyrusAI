@@ -23,7 +23,7 @@ if (!userPoolId || !userPoolClientId || !cognitoDomain) {
         loginWith: {
           oauth: {
             domain: cognitoDomain,
-            scopes: ["email", "openid", "profile"],
+            scopes: ["email", "openid"],
             redirectSignIn: [appOrigin + "/login/"],
             redirectSignOut: [appOrigin + "/login/"],
             responseType: "code",

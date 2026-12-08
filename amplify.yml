@@ -13,6 +13,10 @@ frontend:
         - echo "REACT_APP_API_URL2=$API_URL2" >> .env
         - echo "REACT_APP_INSTRUCTOR=$INSTRUCTOR" >> .env
         - echo "REACT_APP_WEBSOCKET_URL=$WEBSOCKET_URL" >> .env
+        - echo "REACT_APP_COGNITO_USER_POOL_ID=$COGNITO_USER_POOL_ID" >> .env
+        - echo "REACT_APP_COGNITO_CLIENT_ID=$COGNITO_CLIENT_ID" >> .env
+        - echo "REACT_APP_COGNITO_DOMAIN=$COGNITO_DOMAIN" >> .env
+        - echo "REACT_APP_SAML_PROVIDER_NAME=$SAML_PROVIDER_NAME" >> .env
         - npm run build
   artifacts:
     baseDirectory: build

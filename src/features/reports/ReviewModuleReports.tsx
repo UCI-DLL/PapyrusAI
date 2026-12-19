@@ -967,7 +967,7 @@ export default function ReviewModuleReports(): JSX.Element {
                                   {pendingConvPath && (
                                     <Button size="sm" variant="outline" asChild>
                                       <Link className="no-underline" to={pendingConvPath}>
-                                        {t("reviewReports.scoreAction")}
+                                        {t("reviewReports.review")}
                                       </Link>
                                     </Button>
                                   )}

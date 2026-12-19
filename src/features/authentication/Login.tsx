@@ -14,19 +14,27 @@ function SSOFooter() {
   return (
     <div className="mt-4 px-8 pb-6 flex flex-col items-center gap-3">
       <div className="flex w-full items-center gap-3 text-sm text-gray-400">
-        <hr className="flex-1 border-gray-300 dark:border-gray-600" />
+        <hr className="flex-1 border-gray-300" />
         <span>or</span>
-        <hr className="flex-1 border-gray-300 dark:border-gray-600" />
+        <hr className="flex-1 border-gray-300" />
       </div>
       <button
         type="button"
         onClick={() =>
           signInWithRedirect({ provider: { custom: samlProvider } })
         }
-        className="w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+        className="w-full rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
       >
         Sign in with SSO
       </button>
+    </div>
+  );
+}
+
+function LoginHeader() {
+  return (
+    <div className="authentication__logo">
+      <img src="/dll-logo-nobackground.png" alt="PapyrusAI" />
     </div>
   );
 }
@@ -43,7 +51,7 @@ export default function Login(): JSX.Element {
   }, []);
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="authentication">
       <Authenticator
         socialProviders={["google"]}
         formFields={{
@@ -64,6 +72,7 @@ export default function Login(): JSX.Element {
           },
         }}
         components={{
+          Header: LoginHeader,
           SignIn: {
             Footer: SSOFooter,
           },

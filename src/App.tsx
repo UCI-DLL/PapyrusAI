@@ -54,7 +54,7 @@ import "intro.js/introjs.css";
 import { useTranslation } from "./hooks/useTranslation";
 import { v4 as uuidv4 } from "uuid";
 import { setupAxiosInterceptors } from "./utility/axiosSetup";
-import { fetchAuthSession } from "aws-amplify/auth";
+import { fetchAuthSession, signOut } from "aws-amplify/auth";
 
 function App(): JSX.Element {
   const { t } = useTranslation();
@@ -216,12 +216,11 @@ function App(): JSX.Element {
   }, [user]);
 
   //handle log out
-  function handleLogOut() {
-    localStorage.clear();
+  async function handleLogOut() {
     setUser(null);
-    window.location.replace(
-      process.env.REACT_APP_LOGIN_URL ? process.env.REACT_APP_LOGIN_URL : "",
-    );
+    localStorage.clear();
+    try { await signOut(); } catch { /* ignore — user may not have an Amplify session */ }
+    window.location.replace("/login");
   }
 
   //if we are still figuring out auth, show loading
@@ -261,7 +260,7 @@ function App(): JSX.Element {
                   {
                     label: t("navigation.logout"),
                     onClick: () => handleLogOut(),
-                    variant: "secondary",
+                    variant: "default",
                   },
                 ]}
                 footerClassName="w-full"

@@ -38,6 +38,7 @@
 
     /* Additional UI Colors */
     --color-background: #f8fafc;
+    --auth-background: #f8fafc; /* login page only — not overridden by dark/colorful themes */
     --color-card: #ffffff;
     --color-border: #e2e8f0;
     --color-muted: #dddddd;

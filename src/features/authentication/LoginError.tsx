@@ -1,5 +1,5 @@
 import React from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '../../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card';
 import { Alert, AlertDescription } from '../../components/ui/alert';
@@ -7,6 +7,7 @@ import { AlertTriangle, BookOpen, ArrowLeft } from 'lucide-react';
 
 export default function LoginError() {
   const location = useLocation();
+  const navigate = useNavigate();
   const state = location.state;
 
   return (
@@ -52,7 +53,7 @@ export default function LoginError() {
 
               <Button
                 className="w-full"
-                onClick={() => window.location.replace(process.env.REACT_APP_LOGIN_URL ? process.env.REACT_APP_LOGIN_URL : "")}
+                onClick={() => navigate("/login")}
               >
                 <ArrowLeft className="mr-2 h-4 w-4" />
                 Back to Login
